@@ -5,7 +5,8 @@ import { execFileSync } from 'node:child_process';
 
 const TEMPLATE = 'https://github.com/bondiano/abonement-template.git';
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+const git = (...args) =>
+  execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const tryGit = (...args) => {
   try {
     return git(...args);
