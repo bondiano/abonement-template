@@ -2,6 +2,7 @@
   "name": "abonement",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Учебное приложение библиотеки для курса «LLM-агенты на практике»",
   "type": "module",
   "engines": {
