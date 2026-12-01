@@ -1,0 +1,23 @@
+{
+  "name": "abonement",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Учебное приложение библиотеки для курса «LLM-агенты на практике»",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "lesson": "node scripts/lesson.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
