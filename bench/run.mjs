@@ -4,7 +4,7 @@
 //   node bench/run.mjs opencode-go/deepseek-v4.1-flash opencode-go/glm-5.3 --reps 2 --tasks 01,02
 //   node bench/run.mjs --report
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -44,7 +44,8 @@ const once = (model, task) => {
   try {
     // Скрытые проверки лежат в bench/: агент не должен их найти, иначе он решает тест, а не задачу.
     rmSync(join(work, 'bench'), { recursive: true, force: true });
-    symlinkSync(join(ROOT, 'node_modules'), join(work, 'node_modules'));
+    // Копия, а не ссылка: путь за пределами копии opencode считает чужим и в run отклоняет доступ.
+    cpSync(join(ROOT, 'node_modules'), join(work, 'node_modules'), { recursive: true, verbatimSymlinks: true });
     const prompt = readFileSync(join(TASKS, task, 'prompt.md'), 'utf8');
     const started = Date.now();
     const agent = run('opencode', ['run', '-m', model, '--format', 'json', prompt], work);
